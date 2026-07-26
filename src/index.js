@@ -1,6 +1,10 @@
+//el que escucha peticiones y hace rutas como POST, GET, etc
 const express = require('express');
+// el ODM define schemas, tiene metodos listos para usar y valida datos
 const mongoose = require('mongoose');
+//permitir que se comunique 
 const cors = require('cors');
+// para que lea el .env
 require('dotenv').config();
 
 const app = express();
@@ -19,9 +23,11 @@ app.get('/', (req, res) => {
 const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI;
 
+mongoose.set('strictQuery', false);
+
 mongoose.connect(MONGO_URI)
 .then(() => {
-    console.log(" Conexión exitos a MongoDB Atlas");
+    console.log(" Conexión exitosa a MongoDB Atlas");
     app.listen(PORT, () => {
         console.log(` Servidor corriendo en http://localhost:${PORT}`);
     });
@@ -29,3 +35,10 @@ mongoose.connect(MONGO_URI)
 .catch((error) =>{
     console.error(' Error de conexión a la base de datos:', error);
 });
+
+
+// importar los modelos para prueba (prueba)
+require('./models/Producto');
+require('./models/Colaborador');
+require('./models/Venta');
+require('./models/DetalleVenta');
