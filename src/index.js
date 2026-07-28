@@ -41,4 +41,4 @@ mongoose.connect(MONGO_URI)
 require('./models/Producto');
 require('./models/Colaborador');
 require('./models/Venta');
-require('./models/DetalleVenta');
+require('./models/DetalleVenta.js');
