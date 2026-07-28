@@ -7,6 +7,13 @@ const cors = require('cors');
 // para que lea el .env
 require('dotenv').config();
 
+//para que no use el DNS de node JS ya que causa problemas
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
+//importar rutas 
+const productoRoutes = require('./routes/productoRoutes.js');
+
 const app = express();
 
 //el Middleware
@@ -18,6 +25,10 @@ app.get('/', (req, res) => {
 
     res.send('API POS operativa');
 });
+
+//usar rutas
+app.use('/api/productos', productoRoutes);
+
 
 // variables del .env
 const PORT = process.env.PORT || 5000;

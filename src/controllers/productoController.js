@@ -82,7 +82,7 @@ const actualizarProducto = async(req, res) =>{
     }
 }
 
-const eliminarProducto = async(req, res) =>{
+const desactivarProducto = async(req, res) =>{
     try{
         // aquí actualiza un atributo, parecido al .set()
         const producto = await Producto.findByIdAndUpdate(req.params.id, { activo: false}, { new: true});
@@ -100,4 +100,4 @@ const eliminarProducto = async(req, res) =>{
     
 }
 // sistema de módulos de Node JS, se expone código para que otro lo use
-module.exports = { crearProducto, obtenerProductos, obtenerProductoPorId, actualizarProducto, eliminarProducto};
+module.exports = { crearProducto, obtenerProductos, obtenerProductoPorId, actualizarProducto, desactivarProducto};
