@@ -9,7 +9,7 @@ const Producto = require('../models/Producto');
 //crear producto 
 const crearProducto = async (req, res) => {
     try{
-
+    
         
 
         // 1.-recibir datos (req.body, req.parame, o req.query)
@@ -25,7 +25,9 @@ const crearProducto = async (req, res) => {
          console.error(' Error:', error);
          res.status(400).json({ mensaje: error.message});
     }
+
 };
+
 
 
 const obtenerProductos = async(req, res) => {

@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 //importar ruta relativa de nuevo
 //aquí se usa Node js
 const Colaborador = require('../models/Colaborador');
@@ -62,10 +63,33 @@ const actualizarcolaborador = async(req, res) => {
         if(!colaboradores){
             return res.status(404).json({ mensaje: 'Colaborador no encontrado'});
         }
+=======
+const Colaborador = require('../models/Colaborador');
+
+
+const crearColaborador = async (req, res) => {
+    try{
+
+        const nuevoColaborador = await Colaborador.create(req.body);
+
+        res.status(201).json(nuevoColaborador);
+    }catch(error){
+
+        console.error(' Error:', error);
+        res.status(400).json({ mensaje: error.message});
+    }
+}
+
+const obtenerColaborador = async (req, res) =>{
+
+    try{
+        const colaboradores = await Colaborador.find();
+>>>>>>> 3af1591c7eb50e3174515dcc95afb1a2c63ccdf6
 
         res.status(200).json(colaboradores);
 
     }catch(error){
+<<<<<<< HEAD
         console.error(' Error', error);
         res.status(400).json( {mensaje: error.message} );
 
@@ -90,3 +114,11 @@ const desactivarColaborador = async(res, res) => {
 }
 
 module.exports = {crearColaborador, obtenerColaboradores, obtenerColaboradorPorId, actualizarcolaborador, desactivarColaborador };
+=======
+
+        console.error( ' Error', error );
+        res.status(500).json({mensaje: error.message});
+
+    }
+};
+>>>>>>> 3af1591c7eb50e3174515dcc95afb1a2c63ccdf6
