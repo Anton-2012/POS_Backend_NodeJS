@@ -13,6 +13,7 @@ dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 //importar rutas 
 const productoRoutes = require('./routes/productoRoutes.js');
+const colaboradorRoutes = require('./routes/colaboradorRoute.js');
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.get('/', (req, res) => {
 
 //usar rutas
 app.use('/api/productos', productoRoutes);
+app.use('/api/colaboradores', colaboradorRoutes);
 
 
 // variables del .env
@@ -46,10 +48,3 @@ mongoose.connect(MONGO_URI)
 .catch((error) =>{
     console.error(' Error de conexión a la base de datos:', error);
 });
-
-
-// importar los modelos para prueba (prueba)
-require('./models/Producto');
-require('./models/Colaborador');
-require('./models/Venta');
-require('./models/DetalleVenta.js');
