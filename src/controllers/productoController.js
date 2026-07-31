@@ -6,6 +6,7 @@ const Producto = require('../models/Producto');
 
 //función async 
 //req res es de Express para peticiones http
+//crear producto 
 const crearProducto = async (req, res) => {
     try{
 
