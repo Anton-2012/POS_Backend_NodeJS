@@ -1,7 +1,6 @@
 //importar ruta relativa de nuevo
 //aquí se usa Node js
 const Colaborador = require('../models/Colaborador');
-const { obtenerProductoPorId } = require('./productoController');
 
 //se usa async y a Express para peticiones HTTP
 //crear colaborador
