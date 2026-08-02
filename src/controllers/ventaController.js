@@ -14,3 +14,36 @@ const crearVenta = async (req, res) => {
         res.status(400).json({mensaje: error.message});
     }
 }
+
+const obtenerVentas = async(req, res) => {
+
+    try{
+        const ventas = await Venta.find();
+
+        res.status(200).json(ventas);
+    } catch(error){
+        console.error(' Error: ', error);
+        res.status(500).json({mensaje: error.message});
+    }
+}
+
+const obtenerProductoPorId = async (req,res) =>{
+
+    try{
+
+        const ventas =  await Venta.findById(req.params.id);
+
+        if (!ventas) {
+            return res.status(404).json({ mensaje: 'Venta no encontrada' });
+        }
+
+        res.status(200).json(ventas);
+    }catch(error){
+        console.error(' Error', error);
+        res.status(500).json({ mensaje: error.message});
+      
+    }
+
+}
+
+module.exports{crearVenta, obtenerVentas, obtenerProductoPorId};

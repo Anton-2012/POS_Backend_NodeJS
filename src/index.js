@@ -14,6 +14,7 @@ dns.setServers(['8.8.8.8', '8.8.4.4']);
 //importar rutas 
 const productoRoutes = require('./routes/productoRoutes.js');
 const colaboradorRoutes = require('./routes/colaboradorRoute.js');
+const ventaRoutes = require('./routes/ventaRoute.js');
 
 const app = express();
 
@@ -30,7 +31,7 @@ app.get('/', (req, res) => {
 //usar rutas
 app.use('/api/productos', productoRoutes);
 app.use('/api/colaboradores', colaboradorRoutes);
-
+app.use('/api/ventas', ventaRoutes);
 
 // variables del .env
 const PORT = process.env.PORT || 5000;
