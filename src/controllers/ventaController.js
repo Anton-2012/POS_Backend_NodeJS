@@ -46,4 +46,4 @@ const obtenerProductoPorId = async (req,res) =>{
 
 }
 
-module.exports{crearVenta, obtenerVentas, obtenerProductoPorId};
+module.exports = {crearVenta, obtenerVentas, obtenerProductoPorId};
